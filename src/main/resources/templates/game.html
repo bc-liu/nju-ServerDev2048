@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2048 游戏</title>
+    <link rel="stylesheet" th:href="@{/css/game.css}">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>2048</h1>
+            <div class="score-container">
+                <div th:if="${user != null}" style="text-align:right; margin-right:8px;">
+                    <div style="font-size:0.9em;color:#555;">当前用户：<b th:text="${user.username}"></b></div>
+                    <div style="font-size:0.9em;color:#555;">历史最高：<b th:text="${user.bestScore}"></b></div>
+                </div>
+                <div class="score-box">
+                    <div class="score-label">分数</div>
+                    <div class="score-value" id="score">0</div>
+                </div>
+                <button class="new-game-btn" onclick="newGame()">新游戏</button>
+                <a class="new-game-btn" style="text-decoration:none;display:inline-block;" href="/logout">退出</a>
+            </div>
+        </div>
+
+        <div class="game-container">
+            <div class="game-board" id="game-board">
+                <div class="grid-container">
+                    <div class="grid-row" th:each="row, rowStat : ${gameState.board}">
+                        <div class="grid-cell" th:each="cell, cellStat : ${row}"
+                            th:class="${cell == 0 ? 'grid-cell' : 'grid-cell tile-' + cell}"
+                            th:text="${cell == 0 ? '' : cell}"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-message" id="game-message">
+            <p id="message-text"></p>
+            <button id="message-button" onclick="newGame()" style="display: none;">再试一次</button>
+        </div>
+
+        <div class="instructions">
+            <p><strong>游戏说明：</strong></p>
+            <p>使用方向键或WASD键移动方块</p>
+            <p>相同数字的方块会合并成一个更大的数字</p>
+            <p>目标是达到2048！</p>
+        </div>
+    </div>
+
+    <script th:src="@{/js/game.js}"></script>
+</body>
+
+</html>

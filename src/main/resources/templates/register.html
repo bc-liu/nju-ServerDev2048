@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 - 2048</title>
+    <link rel="stylesheet" th:href="@{/css/game.css}">
+    <style>
+        .login-card {
+            max-width: 420px;
+            margin: 80px auto;
+            background: #fff;
+            border-radius: 10px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
+        }
+
+        .login-card h2 {
+            margin-bottom: 16px;
+            color: #776e65;
+        }
+
+        .login-card label {
+            display: block;
+            margin: 8px 0 4px;
+            color: #776e65;
+            font-weight: bold;
+        }
+
+        .login-card input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .login-card button {
+            margin-top: 16px;
+            width: 100%;
+        }
+
+        .error {
+            color: #d33;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-card">
+        <h2>注册 2048 账户</h2>
+        <form method="post" action="/register">
+            <label for="username">用户名</label>
+            <input type="text" id="username" name="username" required>
+            <label for="password">密码</label>
+            <input type="password" id="password" name="password" required>
+            <button class="new-game-btn" type="submit">注册</button>
+            <p class="error" th:if="${error}" th:text="${error}"></p>
+        </form>
+        <p style="margin-top:10px;"><a href="/login">已有账号？去登录</a></p>
+        <p><a href="/">返回首页</a></p>
+    </div>
+</body>
+
+</html>

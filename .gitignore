@@ -1,0 +1,33 @@
+# Java
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+
+# Maven
+/target/
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/
+
+# IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node/Web build (if any)
+node_modules/
+
+# Env
+.env
+.env.*
+
+# Others
+/.settings/
+/.project
+/.classpath
